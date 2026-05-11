@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Property Love | Inmobiliaria Premium</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>XG Propiedades</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
 
@@ -17,103 +18,82 @@
       box-sizing:border-box;
     }
 
-    html{
-      scroll-behavior:smooth;
-    }
-
     body{
       font-family:'Inter', sans-serif;
-      background:#f3efe9;
-      color:#1d1715;
       overflow-x:hidden;
-    }
-
-    img{
-      width:100%;
-      display:block;
+      background:#f5f1eb;
     }
 
     a{
       text-decoration:none;
     }
 
-    .container{
-      width:min(1400px, 92%);
-      margin:auto;
-    }
-
-    /* NAVBAR */
-
-    .navbar{
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      z-index:999;
-      padding:22px 0;
-      backdrop-filter:blur(14px);
-      background:rgba(0,0,0,.2);
-    }
-
-    .nav-content{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
-
-    .logo{
-      color:white;
-      font-size:28px;
-      font-weight:600;
-      letter-spacing:1px;
-    }
-
-    .nav-links{
-      display:flex;
-      gap:35px;
-    }
-
-    .nav-links a{
-      color:white;
-      font-size:15px;
-      letter-spacing:1px;
-      text-transform:uppercase;
-    }
-
     /* HERO */
 
     .hero{
       min-height:100vh;
-      position:relative;
-      display:flex;
-      align-items:center;
       background:
-      linear-gradient(to right, rgba(0,0,0,.75), rgba(0,0,0,.35)),
-      url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop');
+      linear-gradient(to right,
+      rgba(255,255,255,.88),
+      rgba(255,255,255,.20)),
+      url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1974&auto=format&fit=crop');
+
       background-size:cover;
       background-position:center;
-      color:white;
-      padding-top:100px;
+      position:relative;
+      padding:40px 60px;
     }
+
+    /* NAV */
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:80px;
+    }
+
+    .logo img{
+      width:180px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:50px;
+      background:rgba(255,255,255,.45);
+      padding:20px 35px;
+      border-radius:50px;
+      backdrop-filter:blur(10px);
+    }
+
+    .nav-links a{
+      color:#1c1c1c;
+      font-size:16px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    /* HERO CONTENT */
 
     .hero-content{
-      max-width:760px;
+      max-width:720px;
+      padding-top:40px;
     }
 
-    .mini{
-      letter-spacing:6px;
-      font-size:14px;
-      color:#e9ddd1;
+    .mini-title{
       display:flex;
       align-items:center;
-      gap:14px;
+      gap:15px;
+      letter-spacing:5px;
+      font-size:14px;
+      color:#2c2c2c;
       margin-bottom:30px;
       text-transform:uppercase;
     }
 
-    .mini::before{
+    .mini-title::before{
       content:'';
-      width:40px;
+      width:45px;
       height:1px;
       background:#c96d38;
     }
@@ -123,744 +103,195 @@
       font-size:110px;
       line-height:.92;
       font-weight:500;
-      margin-bottom:35px;
+      color:#111;
+      margin-bottom:30px;
     }
 
-    h1 span{
+    .orange{
       color:#c96d38;
       font-style:italic;
       font-weight:400;
     }
 
-    .hero p{
-      font-size:22px;
-      line-height:1.8;
-      max-width:700px;
-      color:#f3ede7;
-      margin-bottom:45px;
-    }
-
-    .buttons{
-      display:flex;
-      flex-wrap:wrap;
-      gap:18px;
-    }
-
-    .btn{
-      padding:22px 34px;
-      border-radius:60px;
-      font-size:18px;
-      font-weight:600;
-      transition:.3s;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-    }
-
-    .btn-primary{
-      background:#c96d38;
-      color:white;
-    }
-
-    .btn-primary:hover{
-      background:#b45e2c;
-      transform:translateY(-2px);
-    }
-
-    .btn-whatsapp{
-      background:#1fd15c;
-      color:white;
-    }
-
-    .btn-outline{
-      border:1px solid rgba(255,255,255,.5);
-      color:white;
-    }
-
-    /* PROPIEDADES */
-
-    .properties{
-      padding:120px 0;
-      background:#f3efe9;
-    }
-
-    .section-head{
-      margin-bottom:60px;
-    }
-
-    .section-head h2{
-      font-family:'Cormorant Garamond', serif;
-      font-size:82px;
-      line-height:1;
-      font-weight:500;
-      margin-top:18px;
-    }
-
-    .section-head p{
-      font-size:22px;
-      color:#66615c;
-      margin-top:24px;
-      max-width:700px;
-      line-height:1.8;
-    }
-
-    .properties-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:30px;
-    }
-
-    .property-card{
-      background:white;
-      border-radius:22px;
-      overflow:hidden;
-      box-shadow:0 10px 40px rgba(0,0,0,.06);
-      transition:.3s;
-    }
-
-    .property-card:hover{
-      transform:translateY(-6px);
-    }
-
-    .property-image{
-      height:340px;
-      overflow:hidden;
-    }
-
-    .property-image img{
-      height:100%;
-      object-fit:cover;
-    }
-
-    .property-info{
-      padding:32px;
-    }
-
-    .property-info h3{
-      font-family:'Cormorant Garamond', serif;
-      font-size:42px;
-      margin-bottom:10px;
-      font-weight:500;
-    }
-
-    .property-location{
-      color:#8a847f;
-      margin-bottom:18px;
-      font-size:16px;
-    }
-
-    .property-description{
-      color:#5f5b58;
-      line-height:1.8;
-      margin-bottom:22px;
-    }
-
-    .price{
-      color:#c96d38;
-      font-size:30px;
-      font-weight:700;
-      margin-bottom:25px;
-    }
-
-    /* PROCESO */
-
-    .process-section{
-      padding:120px 0;
-      background:#efe9e1;
-    }
-
-    .process-top{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:80px;
-      margin-bottom:60px;
-    }
-
-    .process-title{
-      font-family:'Cormorant Garamond', serif;
-      font-size:88px;
-      line-height:.95;
-      font-weight:500;
-    }
-
-    .process-title em{
-      font-style:italic;
-      font-weight:400;
-    }
-
-    .process-right p{
-      font-size:24px;
-      line-height:1.8;
-      color:#66615c;
-    }
-
-    .process-grid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      border-radius:20px;
-      overflow:hidden;
-      background:#f7f4ef;
-      border:1px solid #dfd7cf;
-    }
-
-    .process-card{
-      padding:50px 40px;
-      border-right:1px solid #dfd7cf;
-      min-height:320px;
-    }
-
-    .process-card:last-child{
-      border-right:none;
-    }
-
-    .number{
-      color:#c96d38;
-      font-size:32px;
-      display:block;
-      margin-bottom:35px;
-      font-family:'Cormorant Garamond', serif;
-    }
-
-    .process-card h3{
-      font-family:'Cormorant Garamond', serif;
-      font-size:52px;
-      margin-bottom:20px;
-      font-weight:500;
-    }
-
-    .process-card p{
-      color:#66615c;
+    .description{
+      font-size:21px;
       line-height:1.9;
-      font-size:18px;
-    }
-
-    /* TESTIMONIO */
-
-    .testimonial{
-      padding:140px 0;
-      text-align:center;
-      background:#f3efe9;
-    }
-
-    .testimonial h2{
-      max-width:1100px;
-      margin:40px auto 0;
-      font-family:'Cormorant Garamond', serif;
-      font-size:82px;
-      line-height:1.05;
-      font-style:italic;
-      font-weight:400;
-    }
-
-    .testimonial-author{
-      margin-top:40px;
-      font-size:22px;
-      color:#77716b;
-    }
-
-    /* CTA */
-
-    .cta{
-      padding:130px 0;
-      background:#123d2b;
-      color:white;
-    }
-
-    .cta h2{
-      font-family:'Cormorant Garamond', serif;
-      font-size:92px;
-      line-height:1;
-      margin-bottom:35px;
-      font-weight:500;
-    }
-
-    .cta h2 span{
-      color:#c96d38;
-      font-style:italic;
-      font-weight:400;
-    }
-
-    .cta p{
-      max-width:1100px;
-      font-size:28px;
-      line-height:1.8;
-      color:#e8e0d7;
+      color:#3f3f3f;
+      max-width:650px;
       margin-bottom:50px;
     }
 
-    .cta-small{
-      margin-top:35px;
-      font-size:18px !important;
-      color:#d5cec5 !important;
-    }
+    /* BOTON */
 
-    /* FOOTER */
-
-    footer{
-      background:#0d0d0d;
+    .cta-button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:#111;
       color:white;
-      padding:80px 0;
+      padding:24px 42px;
+      border-radius:60px;
+      font-size:20px;
+      font-weight:600;
+      transition:.3s;
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
     }
 
-    .footer-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:40px;
+    .cta-button:hover{
+      transform:translateY(-3px);
+      background:#222;
     }
 
-    footer h3{
-      font-size:22px;
-      margin-bottom:20px;
+    /* WHATSAPP FLOAT */
+
+    .floating{
+      position:fixed;
+      right:30px;
+      bottom:30px;
+      background:#111;
+      color:white;
+      padding:20px 30px;
+      border-radius:60px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-size:18px;
+      font-weight:600;
+      box-shadow:0 12px 35px rgba(0,0,0,.25);
+      z-index:999;
     }
 
-    footer p,
-    footer a{
-      color:#bbb;
-      line-height:2;
-    }
-
-    .footer-copy{
-      margin-top:60px;
-      padding-top:30px;
-      border-top:1px solid rgba(255,255,255,.08);
-      color:#777;
-      text-align:center;
+    .floating-icon{
+      width:46px;
+      height:46px;
+      background:white;
+      color:black;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
     }
 
     /* RESPONSIVE */
 
-    @media(max-width:1200px){
-
-      .properties-grid{
-        grid-template-columns:repeat(2,1fr);
-      }
-
-      .process-grid{
-        grid-template-columns:repeat(2,1fr);
-      }
-
-      .process-card:nth-child(2){
-        border-right:none;
-      }
-
-    }
-
     @media(max-width:900px){
 
+      .hero{
+        padding:30px 24px;
+      }
+
+      .navbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+      }
+
       .nav-links{
-        display:none;
+        gap:20px;
+        flex-wrap:wrap;
+        width:100%;
+        justify-content:center;
+      }
+
+      .logo img{
+        width:140px;
       }
 
       h1{
         font-size:62px;
       }
 
-      .section-head h2,
-      .process-title,
-      .testimonial h2,
-      .cta h2{
-        font-size:54px;
+      .description{
+        font-size:18px;
       }
 
-      .hero p,
-      .section-head p,
-      .process-right p,
-      .cta p{
-        font-size:20px;
-      }
-
-      .process-top{
-        grid-template-columns:1fr;
-      }
-
-      .properties-grid,
-      .process-grid,
-      .footer-grid{
-        grid-template-columns:1fr;
-      }
-
-      .process-card{
-        border-right:none;
-        border-bottom:1px solid #dfd7cf;
-      }
-
-      .process-card:last-child{
-        border-bottom:none;
-      }
-
-      .btn{
+      .cta-button{
         width:100%;
+        text-align:center;
       }
 
-      .hero,
-      .properties,
-      .process-section,
-      .testimonial,
-      .cta{
-        padding-left:0;
-        padding-right:0;
+      .floating{
+        left:20px;
+        right:20px;
+        justify-content:center;
+        font-size:16px;
       }
 
     }
 
   </style>
+
 </head>
+
 <body>
-
-  <!-- NAVBAR -->
-
-  <nav class="navbar">
-    <div class="container nav-content">
-
-      <div class="logo">
-        Property Love
-      </div>
-
-      <div class="nav-links">
-        <a href="#propiedades">Propiedades</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#testimonios">Testimonios</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-
-    </div>
-  </nav>
 
   <!-- HERO -->
 
   <section class="hero">
 
-    <div class="container">
+    <!-- NAVBAR -->
 
-      <div class="hero-content">
+    <nav class="navbar">
 
-        <div class="mini">
-          PARA PROPIETARIOS
-        </div>
+      <div class="logo">
 
-        <h1>
-          Vendé tu propiedad
-          <br>
-          <span>como se merece.</span>
-        </h1>
-
-        <p>
-          Tasación profesional, fotografía y estrategia de marketing,
-          una red activa de compradores calificados.
-          El proceso simple, el resultado extraordinario.
-        </p>
-
-        <div class="buttons">
-
-          <a href="#contacto" class="btn btn-primary">
-            Solicitar tasación gratuita
-          </a>
-
-          <a href="https://wa.me/5491111111111" class="btn btn-whatsapp">
-            Tasar por WhatsApp
-          </a>
-
-          <a href="#propiedades" class="btn btn-outline">
-            Ver propiedades
-          </a>
-
-        </div>
+        <!-- TU LOGO -->
+        <img src="https://i.imgur.com/yOURLOGO.png" alt="XG Propiedades">
 
       </div>
 
-    </div>
-
-  </section>
-
-  <!-- PROPIEDADES -->
-
-  <section class="properties" id="propiedades">
-
-    <div class="container">
-
-      <div class="section-head">
-
-        <div class="mini">
-          PROPIEDADES DESTACADAS
-        </div>
-
-        <h2>
-          Hogares únicos.
-          <br>
-          Experiencias extraordinarias.
-        </h2>
-
-        <p>
-          Seleccionamos propiedades premium para familias e inversores
-          que buscan calidad, diseño y ubicación.
-        </p>
-
+      <div class="nav-links">
+        <a href="#">Propiedades</a>
+        <a href="#">Proceso</a>
+        <a href="#">Testimonios</a>
+        <a href="#">Contacto</a>
       </div>
 
-      <div class="properties-grid">
+    </nav>
 
-        <div class="property-card">
+    <!-- HERO CONTENT -->
 
-          <div class="property-image">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1974&auto=format&fit=crop" alt="Casa moderna" />
-          </div>
+    <div class="hero-content">
 
-          <div class="property-info">
-
-            <h3>Casa Moderna</h3>
-
-            <div class="property-location">
-              Nordelta · Buenos Aires
-            </div>
-
-            <p class="property-description">
-              Diseño minimalista, piscina, jardín y espacios amplios.
-            </p>
-
-            <div class="price">
-              USD 480.000
-            </div>
-
-            <a href="https://wa.me/5491111111111" class="btn btn-primary">
-              Consultar propiedad
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="property-card">
-
-          <div class="property-image">
-            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1974&auto=format&fit=crop" alt="Departamento premium" />
-          </div>
-
-          <div class="property-info">
-
-            <h3>Departamento Premium</h3>
-
-            <div class="property-location">
-              Puerto Madero · Buenos Aires
-            </div>
-
-            <p class="property-description">
-              Vista panorámica, amenities de lujo y excelente ubicación.
-            </p>
-
-            <div class="price">
-              USD 350.000
-            </div>
-
-            <a href="https://wa.me/5491111111111" class="btn btn-primary">
-              Consultar propiedad
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="property-card">
-
-          <div class="property-image">
-            <img src="https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?q=80&w=1974&auto=format&fit=crop" alt="Casa de lujo" />
-          </div>
-
-          <div class="property-info">
-
-            <h3>Residencia Exclusiva</h3>
-
-            <div class="property-location">
-              San Isidro · Buenos Aires
-            </div>
-
-            <p class="property-description">
-              Arquitectura premium con terminaciones de categoría.
-            </p>
-
-            <div class="price">
-              USD 690.000
-            </div>
-
-            <a href="https://wa.me/5491111111111" class="btn btn-primary">
-              Consultar propiedad
-            </a>
-
-          </div>
-
-        </div>
-
+      <div class="mini-title">
+        Para propietarios
       </div>
 
-    </div>
-
-  </section>
-
-  <!-- PROCESO -->
-
-  <section class="process-section" id="proceso">
-
-    <div class="container">
-
-      <div class="process-top">
-
-        <div>
-
-          <div class="mini">
-            EL PROCESO
-          </div>
-
-          <h2 class="process-title">
-            Cuatro pasos.
-            <br>
-            <em>Cero complicaciones.</em>
-          </h2>
-
-        </div>
-
-        <div class="process-right">
-
-          <p>
-            Diseñamos un recorrido claro para que solo te ocupes de lo importante.
-            Nosotros nos hacemos cargo del resto.
-          </p>
-
-        </div>
-
-      </div>
-
-      <div class="process-grid">
-
-        <div class="process-card">
-          <span class="number">01</span>
-          <h3>Tasamos</h3>
-          <p>
-            Visitamos tu propiedad y entregamos un informe de valor de mercado.
-          </p>
-        </div>
-
-        <div class="process-card">
-          <span class="number">02</span>
-          <h3>Preparamos</h3>
-          <p>
-            Fotografía, video, publicación y estrategia de marketing premium.
-          </p>
-        </div>
-
-        <div class="process-card">
-          <span class="number">03</span>
-          <h3>Mostramos</h3>
-          <p>
-            Coordinamos visitas con compradores calificados de nuestra base.
-          </p>
-        </div>
-
-        <div class="process-card">
-          <span class="number">04</span>
-          <h3>Cerramos</h3>
-          <p>
-            Negociación, acompañamiento legal y entrega de llaves.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- TESTIMONIO -->
-
-  <section class="testimonial" id="testimonios">
-
-    <div class="container">
-
-      <div class="mini" style="justify-content:center; color:#c96d38;">
-        LO QUE DICEN
-      </div>
-
-      <h2>
-        “Vendimos en menos de dos meses,
-        por encima de lo que esperábamos.
-        El equipo se ocupó de absolutamente todo.”
-      </h2>
-
-      <div class="testimonial-author">
-        Laura M. · Casa en San Isidro
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CTA -->
-
-  <section class="cta" id="contacto">
-
-    <div class="container">
-
-      <h2>
-        Tasación sin compromiso.
+      <h1>
+        Vendé tu
+        propiedad
         <br>
-        <span>En 48 horas.</span>
-      </h2>
+        <span class="orange">
+          como se merece.
+        </span>
+      </h1>
 
-      <p>
-        Coordinamos una visita y te entregamos un informe profesional
-        con el valor real de mercado de tu propiedad.
-        Sin costo, sin obligación.
+      <p class="description">
+        Tasación profesional, fotografía y estrategia de marketing,
+        una red activa de compradores calificados.
+        El proceso simple, el resultado extraordinario.
       </p>
 
-      <a href="https://wa.me/5491111111111" class="btn btn-primary">
-        Quiero tasar mi propiedad →
+      <a href="https://wa.me/5491111111111" class="cta-button">
+        Tasar mi propiedad
       </a>
 
-      <p class="cta-small">
-        Respuesta dentro del día hábil siguiente.
-      </p>
-
     </div>
 
   </section>
 
-  <!-- FOOTER -->
+  <!-- FLOATING BUTTON -->
 
-  <footer>
+  <a href="https://wa.me/5491111111111" class="floating">
 
-    <div class="container">
-
-      <div class="footer-grid">
-
-        <div>
-          <h3>Property Love</h3>
-          <p>
-            Inmobiliaria premium enfocada en experiencias,
-            diseño y resultados.
-          </p>
-        </div>
-
-        <div>
-          <h3>Contacto</h3>
-          <p>Buenos Aires, Argentina</p>
-          <p>+54 9 11 1111 1111</p>
-          <p>hola@propertylove.com</p>
-        </div>
-
-        <div>
-          <h3>Redes</h3>
-          <a href="#">Instagram</a><br>
-          <a href="#">TikTok</a><br>
-          <a href="#">WhatsApp</a>
-        </div>
-
-      </div>
-
-      <div class="footer-copy">
-        © 2026 Property Love · Todos los derechos reservados.
-      </div>
-
+    <div class="floating-icon">
+      🏠
     </div>
 
-  </footer>
+    Te tasamos tu propiedad
+
+  </a>
 
 </body>
 </html>
